@@ -1,0 +1,278 @@
+body {
+    font-family: 'Karla', sans-serif;
+    margin: 3rem 5%;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Markazi Text', serif;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 4rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: #0bb419;
+    margin: 1rem 0;
+}
+
+p, ul {
+    font-size: 1.25rem;
+}
+
+/* Links */
+a {
+    color: #EE9972;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Header */
+header img {
+    display: block;
+    margin: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Navigation */
+nav {
+    background-color: green;
+    margin-top: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0.5rem;
+}
+
+nav ul a {
+    color: #EDEFEE;
+}
+
+nav ul a:hover,
+nav ul a:active {
+    text-decoration: underline;
+    text-decoration-thickness: 0.1rem;
+}
+
+/* Layout */
+section {
+    display: flex;
+    gap: 2rem 1rem;
+    margin: 1rem 0;
+}
+
+article {
+    flex: 1;
+}
+
+main article {
+    border: 1px solid #EDEFEE;
+    padding: 1rem;
+}
+
+article img {
+    max-width: 100%;
+}
+
+article ul {
+    list-style: none;
+}
+
+figure {
+    margin: 0;
+}
+
+/* Form */
+label {
+    font-weight: bold;
+    display: block;
+}
+
+/* Inputs */
+input {
+    width: 80%;
+    display: block;
+    padding: .5rem 1rem;
+    line-height: 1.5rem;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+/* Input focus effect */
+input:focus {
+    border-color: green;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,128,0,0.3);
+}
+
+/* Submit Button */
+#button {
+    padding: 0.7rem 1rem;
+    border: none;
+    background-color: #0bb419; /* Solid Green */
+    color: white;              /* White Text */
+    font-weight: bold;
+    font-size: 1.25rem;
+    width: 80%;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+    transition: all 0.3s ease; /* Smooth transition for hover */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Hover Effect */
+#button:hover {
+    background-color: #088a12; /* A slightly darker green for feedback */
+    color: white;              /* Keeps text white */
+    transform: translateY(-2px); /* Moves button up slightly */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2); /* Deeper shadow */
+}
+
+/* Disabled Button */
+#button:disabled {
+    background: #bfbfbf;
+    color: #ffffff;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+/* Hero section */
+#hero {
+    background-image: linear-gradient(
+        0deg,
+        rgba(0,0,0,0.3),
+        rgba(0,0,0,0.8)
+    ), url('../img/restaurant_inside.jpg');
+    background-size: cover;
+    background-position: 75%;
+    color: white;
+    min-height: 200px;
+    text-align: center;
+}
+
+#hero p {
+    font-size: 2rem;
+    margin: 0;
+    text-shadow: 2px 2px 4px #333;
+}
+
+/* CTA Button */
+.cta { 
+    display: inline-block; 
+    color: rgba(255,255,255,0.9);
+    width: 200px; 
+    font-weight: bold; 
+    font-size: 1.5rem;
+    padding: 8px; 
+    border: 3px solid #fff; 
+    text-align: center; 
+    text-decoration: none; 
+    margin: 1rem;
+} 
+
+.cta:hover {
+    color: #fff;
+    background: #495E57;
+    border: 3px solid #495E57;
+}
+
+.heading-shadow {
+    text-shadow: 1px 1px 4px #333;
+}
+
+/* Footer */
+footer {
+    background-color: hwb(150 1% 63%);
+    padding: 1rem;
+    display: flex;
+    gap: 2rem 1rem;
+}
+
+footer img {
+    max-width: 100%;
+}
+
+footer p {
+    border-top: 0.1rem solid #333;
+    text-align: right;
+    padding-top: 1rem;
+}
+
+/* Grid */
+.row {
+    display: flex;
+    width: 100%;
+    padding-bottom: 1rem;
+}
+
+.column {
+    flex-basis: 50%;
+    margin-bottom: 1rem;
+}
+
+.column figure {
+    padding: 0 12px;
+}
+
+/* Video wrapper */
+.videowrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    padding-top: 1rem;
+    height: 0;
+}
+
+.videowrap iframe {
+    position: absolute;
+    margin-top: 2rem;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.menu-price {
+    display: block;
+    font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+
+    section {
+        flex-direction: column;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    input {
+        width: 100%;
+    }
+
+    #button {
+        width: 100%;
+    }
+}

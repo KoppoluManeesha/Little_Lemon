@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section>
+  <article>
+
+    <h1>Make a reservation</h1>
+
+    {% if messages %}
+      {% for message in messages %}
+        <script>alert("{{ message }}");</script>
+      {% endfor %}
+    {% endif %}
+
+    <div class="row">
+
+      <!-- Form Column -->
+      <div class="column">
+        <form action="" method="post" id="reservationForm">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <input type="submit" id="button" value="Submit" disabled>
+        </form>
+      </div>
+
+      <!-- Image Column -->
+      <div class="column">
+        <img 
+          src="https://cdn.pixabay.com/photo/2017/01/03/06/24/restaurant-1948732_1280.jpg"
+          alt="Restaurant Interior"
+          style="width:100%; border-radius:8px;">
+      </div>
+
+    </div>
+
+  </article>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const form = document.getElementById("reservationForm");
+  const inputs = form.querySelectorAll("input, textarea, select");
+  const button = document.getElementById("button");
+
+  function checkInputs() {
+    let allFilled = true;
+
+    inputs.forEach(function(input) {
+      if (input.type !== "submit" && input.value.trim() === "") {
+        allFilled = false;
+      }
+    });
+
+    button.disabled = !allFilled;
+  }
+
+  inputs.forEach(function(input) {
+    input.addEventListener("input", checkInputs);
+  });
+
+});
+</script>
+
+{% endblock %}

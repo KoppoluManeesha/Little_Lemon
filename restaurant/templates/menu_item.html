@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="column">
+        <h2>{{menu_item.name}}</h2>
+        <p>{{menu_item.description}}</p>
+        <p>{{menu_item.price}}</p>
+        
+    </div>
+    <div class="column" style="display: flex; justify-content: center; align-items: center; min-height: 300px;">
+    {% if menu_item.image %}
+    <img src="{{ menu_item.image.url }}" 
+         alt="{{ menu_item.name }}" 
+         style="width: 50%; border-radius: 10px; height: auto; display: block;">
+    {% endif %}
+</div>
+
+</div>
+{% endblock %}

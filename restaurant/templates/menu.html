@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Menu</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+
+    {% for item in menu %}
+        <div style="width: 200px; text-align: center;">
+
+            <a href="{% url 'menu_item' pk=item.pk %}">
+                <img src="{{ item.image.url }}" alt="{{ item.name }}"
+                     style="width:180px; height:180px; object-fit:cover; border-radius:10px;">
+            </a>
+
+            <div>
+                <a href="{% url 'menu_item' pk=item.pk %}">{{ item.name }}</a>
+            </div>
+
+            <span>{{ item.price }}</span>
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
